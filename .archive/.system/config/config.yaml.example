@@ -1,0 +1,54 @@
+# 生财有术抓取系统配置模板
+# 复制此文件为 config.yaml 并填入你的配置
+
+# API 配置（用于 AI 摘要生成）
+api:
+  base_url: "https://open.bigmodel.cn/api/paas/v4"
+  api_key: "your-api-key-here"
+  model: "glm-4.7"
+
+  # 备用 API 提供商（可选）
+  backup_providers:
+    - name: "DeepSeek"
+      base_url: "https://api.deepseek.com/v1"
+      api_key: "your-deepseek-key"
+      model: "deepseek-chat"
+    - name: "本地Gemini"
+      base_url: "http://127.0.0.1:8045/v1"
+      api_key: "your-local-key"
+      model: "gemini-3-flash"
+
+# Agent Browser 配置
+browser:
+  profile_path: "~/.scys-profile"  # 浏览器登录缓存路径
+  headed: false  # 定时任务时使用无头模式，调试时可设为 true
+  timeout: 30000
+
+# 抓取配置
+fetch:
+  time_range_hours: 24    # 抓取过去多少小时的内容
+  max_pages: 10           # 最大翻页数
+  delay_between_requests: 2  # 请求间隔（秒）
+
+# AI 处理配置
+ai:
+  enabled: true
+  max_retries: 3
+  cooldown_period: 300
+
+# 通知配置
+notification:
+  system:
+    enabled: true
+    sound: true
+  feishu:
+    enabled: true
+    webhook: "https://open.feishu.cn/open-apis/bot/v2/hook/your-webhook-id"
+
+# 输出配置
+output:
+  base_path: "/path/to/your/obsidian/vault"
+  essence_folder: "精华帖"
+  opportunity_folder: "风向标"
+  feishu_folder: "飞书文档"
+  daily_folder: "每日汇总"
